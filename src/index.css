@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap');
+
+@font-face {
+  font-family: 'Termina Test';
+  src: url('/font/termina-test/TerminaTest-Regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Termina Test';
+  src: url('/font/termina-test/TerminaTest-Demi.otf') format('opentype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Termina Test';
+  src: url('/font/termina-test/TerminaTest-Bold.otf') format('opentype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+html, body {
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-thin {
+  font-family: "Poppins", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 213 45% 67%;
+    --foreground: 0 0% 100%;
+
+    --card: 213 45% 67%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 213 45% 67%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 213 30% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 213 30% 55%;
+    --muted-foreground: 0 0% 80%;
+
+    --accent: 213 45% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 100% / 0.15;
+    --input: 0 0% 100% / 0.15;
+    --ring: 0 0% 100%;
+
+    --radius: 9999px;
+
+    --sidebar-background: 213 45% 60%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 213 30% 55%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 100% / 0.15;
+    --sidebar-ring: 0 0% 100%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.45); }
+}
+
+@layer components {
+  .glass-surface {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    outline: 1px solid rgba(255, 255, 255, 0.32);
+    outline-offset: -1px;
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.28),
+      0 0 0 1px rgba(255, 255, 255, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .glass-chip {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    outline: 1px solid rgba(255, 255, 255, 0.26);
+    outline-offset: -1px;
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.22),
+      0 0 0 1px rgba(255, 255, 255, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .glass-field {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    outline: 1px solid rgba(255, 255, 255, 0.2);
+    outline-offset: -1px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .glass-surface,
+  .glass-chip,
+  .glass-field {
+    transition:
+      border-color 220ms ease,
+      outline-color 220ms ease,
+      transform 220ms ease;
+  }
+
+
+  .aurora-gradient {
+    background: radial-gradient(
+      ellipse 120% 60% at 50% 50%,
+      rgba(120, 180, 255, 0.18) 0%,
+      rgba(160, 120, 255, 0.10) 35%,
+      rgba(80, 200, 200, 0.08) 60%,
+      transparent 80%
+    );
+    filter: blur(40px);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+  }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .ripple-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(180,220,255,0.2) 50%, transparent 70%);
+    animation: ripple-anim 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    pointer-events: none;
+    transform: scale(0);
+    filter: blur(1px);
+  }
+
+  @keyframes ripple-anim {
+    0%   { transform: scale(0); opacity: 1; }
+    60%  { transform: scale(3.5); opacity: 0.5; }
+    100% { transform: scale(5); opacity: 0; }
+  }
+
+  @keyframes shoot {
+    0%   { transform: translateX(0) translateY(0) scaleX(1); opacity: 1; }
+    100% { transform: translateX(600px) translateY(300px) scaleX(3); opacity: 0; }
+  }
+
+  .shooting-star {
+    animation: shoot linear forwards;
+  }
+
+  @keyframes btn-shimmer {
+    0%   { transform: translateX(-130%) skewX(-20deg); }
+    100% { transform: translateX(230%) skewX(-20deg); }
+  }
+
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.22) 40%,
+      rgba(255, 255, 255, 0.38) 55%,
+      rgba(255, 255, 255, 0.22) 70%,
+      transparent 100%
+    );
+    transform: translateX(-130%) skewX(-20deg);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .btn-shimmer:hover::after {
+    animation: btn-shimmer 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .btn-shimmer:active {
+    transform: scale(0.97);
+    transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(0.992);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -16px, 0) scale(1.03); }
+}
+
+@keyframes float-mid {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-14px, 12px, 0) scale(0.98); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(16px, -12px, 0) scale(1.04); }
+}
+
+@keyframes line-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes breathe {
+  0%, 100% { letter-spacing: 0.22em; opacity: 0.9; }
+  50% { letter-spacing: 0.245em; opacity: 1; }
+}
+
+@keyframes soft-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.97; }
+}
+
+@keyframes twinkle-drift {
+  0% { transform: translate3d(0, 0, 0); opacity: 0.28; }
+  50% { transform: translate3d(-20px, 10px, 0); opacity: 0.5; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0.3; }
+}
+
+@keyframes grid-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(24px, 18px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ring-pulse {
+  0%, 100% { transform: translateY(-50%) scale(0.98); opacity: 0.32; }
+  50% { transform: translateY(-50%) scale(1.05); opacity: 0.62; }
+}
+
+@keyframes video-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01); }
+}
+
+@keyframes drift-x {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(10px, 0, 0); }
+}
+
+@keyframes drift-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes soft-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
+}
+
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-140%); opacity: 0; }
+  35% { opacity: 0.7; }
+  100% { transform: translateX(220%); opacity: 0; }
+}
+
+.animate-float-slow { animation: float-slow 10s ease-in-out infinite; }
+.animate-float-mid { animation: float-mid 12s ease-in-out infinite; }
+.animate-float-reverse { animation: float-reverse 13s ease-in-out infinite; }
+.animate-line-glow { animation: line-glow 3s ease-in-out infinite; }
+.animate-breathe { animation: breathe 4.2s ease-in-out infinite; }
+.animate-soft-flicker { animation: soft-flicker 4.8s ease-in-out infinite; }
+.animate-twinkle-drift { animation: twinkle-drift 9s ease-in-out infinite; }
+.animate-grid-drift { animation: grid-drift 16s ease-in-out infinite; }
+.animate-ring-pulse { animation: ring-pulse 3.8s ease-in-out infinite; }
+.animate-video-breathe { animation: none; transform-origin: center; }
+.animate-drift-x { animation: drift-x 6.5s ease-in-out infinite; }
+.animate-drift-y { animation: drift-y 5.8s ease-in-out infinite; }
+.animate-soft-spin { animation: soft-spin 18s linear infinite; }
+.animate-pulse-border { animation: pulse-border 3.2s ease-in-out infinite; }
+
+.hover-lift {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+.shimmer-pass {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-pass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.25) 45%,
+    rgba(255, 255, 255, 0.12) 70%,
+    transparent 100%
+  );
+  animation: shimmer-sweep 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
